@@ -1,25 +1,17 @@
 {
   "manifest_version": 3,
-  "name": "Ask ChatGPT & Log",
-  "version": "1.0.0",
-  "description": "Inject vào trang ChatGPT, gửi câu hỏi và log câu trả lời ra console.",
+  "name": "ICA Chat Orchestrator (Single Bundle)",
+  "version": "0.1.1",
+  "description": "Nhận lệnh qua WebSocket và tự động gọi askAndGetBlock/getLastAnswerAfter trên trang ChatGPT.",
+  "host_permissions": [
+    "https://chat.openai.com/*",
+    "https://chatgpt.com/*"
+  ],
   "content_scripts": [
     {
-      "matches": [
-        "https://chat.openai.com/*",
-        "https://chatgpt.com/*"
-      ],
+      "matches": ["https://chat.openai.com/*", "https://chatgpt.com/*"],
       "js": ["content.js"],
       "run_at": "document_idle"
-    }
-  ],
-  "web_accessible_resources": [
-    {
-      "resources": ["injected.js"],
-      "matches": [
-        "https://chat.openai.com/*",
-        "https://chatgpt.com/*"
-      ]
     }
   ]
 }
