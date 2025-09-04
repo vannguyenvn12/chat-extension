@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "Ask ChatGPT & Log",
+  "version": "1.0.0",
+  "description": "Inject vào trang ChatGPT, gửi câu hỏi và log câu trả lời ra console.",
+  "content_scripts": [
+    {
+      "matches": [
+        "https://chat.openai.com/*",
+        "https://chatgpt.com/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["injected.js"],
+      "matches": [
+        "https://chat.openai.com/*",
+        "https://chatgpt.com/*"
+      ]
+    }
+  ]
+}
